@@ -1,12 +1,12 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/ERP.API/ERP.API.csproj" />
-    <Project Path="src/ERP.Application/ERP.Application.csproj" />
-    <Project Path="src/ERP.Domain/ERP.Domain.csproj" />
-    <Project Path="src/ERP.Infrastructure/ERP.Infrastructure.csproj" />
+    <Project Path="src/ERP.Contracts/ERP.Contracts.csproj" />
+    <Project Path="src/ERP.SharedKernel/ERP.SharedKernel.csproj" />
+    <Project Path="src/ERP.Modules.Trucks/ERP.Modules.Trucks.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/ERP.API.Tests/ERP.API.Tests.csproj" />
-    <Project Path="tests/ERP.Domain.Tests/ERP.Domain.Tests.csproj" />
+    <Project Path="tests/ERP.Modules.Trucks.Tests/ERP.Modules.Trucks.Tests.csproj" />
+    <Project Path="tests/ERP.Host.Tests/ERP.Host.Tests.csproj" />
   </Folder>
 </Solution>

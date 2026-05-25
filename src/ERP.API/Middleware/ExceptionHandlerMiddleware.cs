@@ -1,6 +1,6 @@
-using ERP.Application.Common.Exceptions;
-using ERP.Domain.Exceptions;
 using System.Text.Json;
+using ERP.Modules.Trucks.Domain.Exceptions;
+using ERP.SharedKernel.Exceptions;
 
 namespace ERP.API.Middleware;
 

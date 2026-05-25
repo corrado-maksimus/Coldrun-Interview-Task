@@ -1,9 +1,8 @@
 using System.Text.Json.Serialization;
-using ERP.API.Common;
+using ERP.API.Extensions;
 using ERP.API.Middleware;
-using ERP.Application;
-using ERP.Infrastructure;
-using ERP.Infrastructure.Persistence;
+using ERP.API.Persistence;
+using ERP.Modules.Trucks;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,8 +11,8 @@ builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddOpenApi();
-builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddPersistence(builder.Configuration, TrucksModule.ConfigurationAssembly);
+builder.Services.AddTrucksModule();
 
 var app = builder.Build();
 
@@ -31,9 +30,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionHandlerMiddleware>();
 app.UseHttpsRedirection();
-
 app.MapEndpoints();
-
 app.Run();
 
 public partial class Program { }
